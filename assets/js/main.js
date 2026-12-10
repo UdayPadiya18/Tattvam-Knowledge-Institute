@@ -1027,8 +1027,6 @@
               <option value="Std. 8th">Std. 8th</option>
               <option value="Std. 9th">Std. 9th</option>
               <option value="Std. 10th">Std. 10th</option>
-              <option value="Std. 11th Science">Std. 11th Science</option>
-              <option value="Std. 12th Science">Std. 12th Science</option>
             </select>
             <p class="field-error" role="alert"></p>
           </div>
@@ -1044,8 +1042,6 @@
               <option value="Std. 8th Foundation Program">Std. 8th Foundation Program</option>
               <option value="Std. 9th Concept Mastery">Std. 9th Concept Mastery</option>
               <option value="Std. 10th Board Excellence">Std. 10th Board Excellence</option>
-              <option value="11th & 12th Std. Physics">11th &amp; 12th Std. Physics</option>
-              <option value="JEE / NEET & Career Guidance">JEE / NEET &amp; Career Guidance</option>
             </select>
             <p class="field-error" role="alert"></p>
           </div>
@@ -1123,7 +1119,7 @@
               <div>
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">Since 2004 • Vadodara</span>
                 <h3 id="enquiry-modal-heading" class="mt-2 font-display text-2xl font-bold text-[#A8331B]">Your Child's Brighter Future Starts Here</h3>
-                <p class="mt-1 text-sm text-slate-500">Std. 8th, 9th &amp; 10th (Guj. Board &amp; CBSE) • 11th–12th Physics • JEE/NEET Guidance</p>
+                <p class="mt-1 text-sm text-slate-500">Std. 8th, 9th &amp; 10th (Guj. Board &amp; CBSE)</p>
               </div>
               <button type="button" id="enquiry-modal-close" class="h-10 w-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100" aria-label="Close enquiry modal">
                 <i data-lucide="x" class="h-5 w-5"></i>

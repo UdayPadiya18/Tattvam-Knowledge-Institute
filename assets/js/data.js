@@ -49,7 +49,7 @@ branches: [
     {
       year: 'Present',
       title: 'Holistic Foundation & Career Mentorship',
-      description: 'Continuing over two decades of value-driven mentoring for Std. 8th, 9th & 10th (Guj. Board & CBSE), 11th–12th Physics, Parakh assessments, and JEE/NEET career option guidance.'
+      description: 'Continuing over two decades of value-driven mentoring for Std. 8th, 9th & 10th (Guj. Board & CBSE), Parakh assessments, and strong academic foundations.'
     }
   ],
 
@@ -99,35 +99,6 @@ branches: [
         'Performance-oriented testing & individual mentorship'
       ]
     },
-    {
-      id: 'std-11-12-physics',
-      category: 'senior',
-      board: 'NCERT / CBSE & State',
-      target: 'Std. 11th & 12th Science',
-      title: '11th & 12th Std. Physics',
-      subjects: ['Physics'],
-      icon: 'atom',
-      description: 'Specialized senior-secondary Physics led by Neel Sir, offering seamless conceptual continuity from 8th–10th foundation into higher secondary Physics.',
-      highlights: [
-        'Deep NCERT & conceptual physics foundation',
-        'Continuity bridge from Std. 10th to senior secondary rigor'
-      ]
-    },
-    {
-      id: 'jee-neet-guidance',
-      category: 'guidance',
-      board: 'Competitive Orientation',
-      target: 'Std. 8th–12th Aspirants',
-      title: 'JEE / NEET & Career Guidance',
-      subjects: ['Career Option Guidance', 'Competitive Orientation'],
-      icon: 'target',
-      description: 'Structured in-class orientation and counseling to help students and parents evaluate JEE, NEET, and future academic pathways with clarity.',
-      highlights: [
-        'Dedicated JEE / NEET and career option guidance',
-        'Goal setting built on conviction and self-discipline',
-        'Mentorship from IIT, IIM, GATE & Civil Services backgrounds'
-      ]
-    }
   ],
 
   faculty: [
@@ -159,16 +130,15 @@ branches: [
       name: 'Mr. Neel Ratna Srivastav',
       shortName: 'Neel Sir',
       photo: 'assets/images/neel.jpg',
-      subjects: ['Mathematics', 'Science', 'Physics (11th & 12th)'],
-      filterTags: ['maths-science', 'physics', 'founders'],
+      subjects: ['Mathematics', 'Science', 'Physics'],
+      filterTags: ['maths-science', 'founders'],
       qualification: 'B.E. Mechanical (Distinction), MBA (IIM-Kozhikode)',
       experience: '20 Years Teaching Experience & Corporate Exposure (Reliance, L&T, Jacobs, BOC)',
-      shortIntro: 'Mechanical Engineer and IIM-Kozhikode alumnus building rock-solid fundamentals in 8th–10th Maths/Science and 11th–12th Physics.',
+      shortIntro: 'Mechanical Engineer and IIM-Kozhikode alumnus building strong Maths and Science fundamentals for Std. 8th–10th students.',
       bio: [
         'A person who himself has done it and stands on the ground with you: a Mechanical Engineer (Distinction Holder) and MBA from the Indian Institute of Management (IIM-Kozhikode).',
         'Extensive corporate exposure across Reliance, L&T, Jacobs, and BOC combined with 20 years of teaching experience ensures structured academic mentorship for every student.',
         'For 8th, 9th & 10th Std. Maths and Science, his clear explanations build strong fundamentals in Mathematics and conceptual clarity in Science—backed by hundreds of top-ranking students.',
-        'Well-known in 11th & 12th Std. Physics, where Physics is his forte, providing seamless academic continuity from middle and high school.',
         'Founder member of Six Sigma Academy and Director at Global Discovery Academy, with deep experience managing CBSE schools in the NCERT domain.'
       ]
     },
@@ -361,7 +331,7 @@ branches: [
       category: 'educational',
       categoryLabel: 'Educational Activities',
       title: 'Mr. Neel Ratna Srivastav',
-      caption: 'Co-Founder & Senior Faculty for Mathematics, Science, and 11th–12th Physics.'
+      caption: 'Co-Founder & Senior Faculty for Mathematics and Science.'
     }
   ],
 

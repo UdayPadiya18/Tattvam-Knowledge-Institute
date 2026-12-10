@@ -6,7 +6,7 @@ Modern, high-performance multi-page redesign for **Tattvam Knowledge Institute (
 
 - `index.html` — Homepage (Hero, Verified Stats, About + Interactive 2004–Present Timeline, Programs, Why Choose Tattvam Bento Grid, Founders, Featured Results, Testimonials Carousel, Gallery Preview, Admission Enquiry)
 - `about.html` — About Tattvam (*Tatvamsi*), Interactive History Timeline, Mission, Vision, Beliefs, Values, and Administration
-- `programs.html` — Filterable Academic Programs (Std. 8th–10th Guj. Board & CBSE, 11th–12th Physics, JEE/NEET Guidance), in-class practices and academic support process, FAQ Accordion
+- `programs.html` — Filterable Academic Programs (Std. 8th–10th Guj. Board & CBSE), in-class practices and academic support process, FAQ Accordion
 - `faculty.html` — Founders (Jasbir Sir & Neel Sir) & Associates (Shekhawat Sir & Chintan Sir) with Subject Filtering and Full Profile Modal
 - `results.html` — Searchable Tattvam toppers and exam results (2010–2026), Parakh Result Lookup, Testimonials Carousel
 - `gallery.html` — Filterable Masonry Gallery with Full-Screen Keyboard/Touch Lightbox
