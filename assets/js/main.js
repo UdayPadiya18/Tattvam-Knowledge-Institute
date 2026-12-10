@@ -103,10 +103,10 @@
             </button>
           </div>
           <nav class="flex-1 overflow-y-auto px-5 py-5 space-y-1.5" aria-label="Mobile menu">
-            <a href="index.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Home</a>
+            <a href="index.html" data-nav-page="index.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Home</a>
 
             <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-2">
-              <a href="about.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">About Tattvam</a>
+              <a href="about.html" data-nav-page="about.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">About Tattvam</a>
               <div class="mt-1 space-y-0.5 pl-3 text-sm text-slate-600">
                 <a href="about.html#mission-vision" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Mission &amp; Vision</a>
                 <a href="faculty.html#founders" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Founders</a>
@@ -116,11 +116,11 @@
               </div>
             </div>
 
-            <a href="programs.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Academic Programs</a>
-            <a href="faculty.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Faculty</a>
+            <a href="programs.html" data-nav-page="programs.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Academic Programs</a>
+            <a href="faculty.html" data-nav-page="faculty.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Faculty</a>
 
             <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-2">
-              <a href="results.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">Results</a>
+              <a href="results.html" data-nav-page="results.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">Results</a>
               <div class="mt-1 space-y-0.5 pl-3 text-sm text-slate-600">
                 <a href="results.html#testimonials" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Testimonials</a>
                 <a href="results.html#past-performance" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Past Performance</a>
@@ -128,9 +128,9 @@
               </div>
             </div>
 
-            <a href="gallery.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Gallery</a>
-            <a href="exams.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Exams</a>
-            <a href="contact.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Contact</a>
+            <a href="gallery.html" data-nav-page="gallery.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Gallery</a>
+            <a href="exams.html" data-nav-page="exams.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Exams</a>
+            <a href="contact.html" data-nav-page="contact.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Contact</a>
           </nav>
           <div class="border-t border-slate-200 p-5 space-y-3 bg-slate-50">
             <button type="button" data-open-enquiry class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-md hover:bg-amber-400 transition">
@@ -152,6 +152,13 @@
     refreshIcons();
 
     const drawer = qs('#mobile-drawer');
+    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+    qsa('[data-nav-page]', drawer).forEach((link) => {
+      if (link.getAttribute('data-nav-page') === currentFile) {
+        link.classList.add('nav-link-active');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
     const backdrop = qs('#mobile-drawer-backdrop');
     const panel = qs('#mobile-drawer-panel');
     const closeBtn = qs('#mobile-drawer-close');
@@ -195,7 +202,7 @@
     backBtn.type = 'button';
     backBtn.setAttribute('aria-label', 'Back to top');
     backBtn.className =
-      'fixed bottom-20 md:bottom-6 right-5 z-40 hidden h-12 w-12 items-center justify-center rounded-2xl bg-[#0B1535] text-white shadow-xl border border-white/15 hover:bg-blue-600 transition-all duration-200';
+      'fixed bottom-20 md:bottom-6 right-5 z-40 hidden h-12 w-12 items-center justify-center rounded-2xl bg-[#A8331B] text-white shadow-xl border border-white/15 hover:bg-blue-600 transition-all duration-200';
     backBtn.innerHTML = '<i data-lucide="arrow-up" class="h-5 w-5"></i>';
     document.body.appendChild(backBtn);
 
@@ -222,7 +229,7 @@
     const stickyBar = `
       <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-8px_24px_rgba(11,21,53,0.1)] px-3 py-2">
         <div class="grid grid-cols-3 gap-2">
-          <a href="tel:+918156004843" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold text-[#0B1535] active:scale-95 transition">
+          <a href="tel:+918156004843" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2.5 text-xs font-bold text-[#A8331B] active:scale-95 transition">
             <i data-lucide="phone" class="h-4 w-4 text-blue-600"></i>
             <span>Call</span>
           </a>
@@ -329,7 +336,7 @@
           <button type="button" data-timeline-idx="${i}"
             class="text-left rounded-2xl px-4 py-3.5 transition border ${
               i === activeIdx
-                ? 'bg-[#0B1535] text-white border-[#0B1535] shadow-lg'
+                ? 'bg-[#A8331B] text-white border-[#A8331B] shadow-lg'
                 : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300 hover:bg-blue-50/40'
             }">
             <span class="block text-xs font-bold uppercase tracking-wider ${
@@ -348,7 +355,7 @@
             <i data-lucide="calendar" class="h-3.5 w-3.5"></i>
             Milestone: ${escapeHtml(active.year)}
           </span>
-          <h3 class="mt-4 font-display text-2xl font-bold text-[#0B1535]">${escapeHtml(active.title)}</h3>
+          <h3 class="mt-4 font-display text-2xl font-bold text-[#A8331B]">${escapeHtml(active.title)}</h3>
           <p class="mt-3 text-slate-600 leading-relaxed">${escapeHtml(active.description)}</p>
         </div>
       `;
@@ -370,13 +377,14 @@
     if (!grid || !DATA.programs) return;
 
     const filterBtns = qsa('[data-program-filter]');
+    const academicPrograms = DATA.programs.filter((p) => ['school', 'board'].includes(p.category));
     let activeFilter = 'all';
 
     const render = () => {
       const items =
         activeFilter === 'all'
-          ? DATA.programs
-          : DATA.programs.filter((p) => p.category === activeFilter);
+          ? academicPrograms
+          : academicPrograms.filter((p) => p.category === activeFilter);
 
       grid.innerHTML = items
         .map(
@@ -392,7 +400,7 @@
                 </span>
               </div>
               <p class="mt-5 text-xs font-bold uppercase tracking-wider text-blue-600">${escapeHtml(prog.target)}</p>
-              <h3 class="mt-1.5 font-display text-xl font-bold text-[#0B1535]">${escapeHtml(prog.title)}</h3>
+              <h3 class="mt-1.5 font-display text-xl font-bold text-[#A8331B]">${escapeHtml(prog.title)}</h3>
               <p class="mt-3 text-sm text-slate-600 leading-relaxed">${escapeHtml(prog.description)}</p>
               <div class="mt-4 flex flex-wrap gap-1.5">
                 ${prog.subjects
@@ -417,7 +425,7 @@
             </div>
             <div class="mt-6 pt-2 flex items-center gap-3">
               <button type="button" data-open-enquiry data-program-prefill="${escapeHtml(prog.title)}"
-                class="inline-flex items-center gap-2 rounded-xl bg-[#0B1535] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition">
+                class="inline-flex items-center gap-2 rounded-xl bg-[#A8331B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition">
                 Learn More &amp; Enquire
                 <i data-lucide="arrow-right" class="h-4 w-4"></i>
               </button>
@@ -435,7 +443,7 @@
         activeFilter = btn.getAttribute('data-program-filter');
         filterBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-[#0B1535]', active);
+          b.classList.toggle('bg-[#A8331B]', active);
           b.classList.toggle('text-white', active);
           b.classList.toggle('bg-white', !active);
           b.classList.toggle('text-slate-700', !active);
@@ -465,7 +473,7 @@
             <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <span id="faculty-modal-badge" class="inline-block rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800"></span>
-                <h3 id="faculty-modal-title" class="mt-2 font-display text-2xl font-bold text-[#0B1535]"></h3>
+                <h3 id="faculty-modal-title" class="mt-2 font-display text-2xl font-bold text-[#A8331B]"></h3>
                 <p id="faculty-modal-qual" class="mt-1 text-sm font-medium text-blue-600"></p>
               </div>
               <button type="button" id="faculty-modal-close" class="h-10 w-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100" aria-label="Close profile">
@@ -475,7 +483,7 @@
             <div id="faculty-modal-body" class="mt-5 space-y-3 text-sm md:text-base text-slate-600 leading-relaxed"></div>
             <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <div id="faculty-modal-subjects" class="flex flex-wrap gap-1.5"></div>
-              <button type="button" data-open-enquiry class="rounded-xl bg-[#0B1535] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition">
+              <button type="button" data-open-enquiry class="rounded-xl bg-[#A8331B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-600 transition">
                 Enquire for Guidance
               </button>
             </div>
@@ -526,7 +534,7 @@
         .map((f) => {
           const mediaHtml = f.photo
             ? `<img src="${escapeHtml(f.photo)}" alt="${escapeHtml(f.name)} — ${escapeHtml(f.roleBadge)}" loading="lazy" class="h-64 w-full object-cover object-top transition duration-500 group-hover:scale-105" />`
-            : `<div class="h-64 w-full bg-gradient-to-br from-[#0B1535] via-[#13214D] to-[#1E3A8A] flex flex-col items-center justify-center p-6 text-center">
+            : `<div class="h-64 w-full bg-gradient-to-br from-[#A8331B] via-[#C54521] to-[#1E3A8A] flex flex-col items-center justify-center p-6 text-center">
                  <div class="h-20 w-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center font-display text-2xl font-extrabold text-amber-400">${escapeHtml(f.monogram)}</div>
                  <p class="mt-3 text-xs text-slate-300 max-w-[210px]">Verified institutional monogram (original site portrait asset unavailable)</p>
                </div>`;
@@ -536,12 +544,12 @@
             <div>
               <div class="relative overflow-hidden bg-slate-100">
                 ${mediaHtml}
-                <span class="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#0B1535] shadow-sm">
+                <span class="absolute top-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#A8331B] shadow-sm">
                   ${escapeHtml(f.roleBadge)}
                 </span>
               </div>
               <div class="p-6">
-                <h3 class="font-display text-xl font-bold text-[#0B1535]">${escapeHtml(f.name)}</h3>
+                <h3 class="font-display text-xl font-bold text-[#A8331B]">${escapeHtml(f.name)}</h3>
                 <p class="mt-1 text-xs font-semibold text-blue-600">${escapeHtml(f.qualification)}</p>
                 <p class="mt-1 text-xs text-slate-500">${escapeHtml(f.experience)}</p>
                 <div class="mt-3 flex flex-wrap gap-1.5">
@@ -557,7 +565,7 @@
             </div>
             <div class="px-6 pb-6 pt-2">
               <button type="button" data-view-profile="${escapeHtml(f.id)}"
-                class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#0B1535] hover:bg-[#0B1535] hover:text-white transition">
+                class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-[#A8331B] hover:bg-[#A8331B] hover:text-white transition">
                 View Full Profile
                 <i data-lucide="user-check" class="h-4 w-4"></i>
               </button>
@@ -581,7 +589,7 @@
         activeSubject = btn.getAttribute('data-faculty-filter');
         filterBtns.forEach((b) => {
           const active = b === btn;
-          b.classList.toggle('bg-[#0B1535]', active);
+          b.classList.toggle('bg-[#A8331B]', active);
           b.classList.toggle('text-white', active);
           b.classList.toggle('bg-white', !active);
           b.classList.toggle('text-slate-700', !active);
@@ -595,187 +603,159 @@
 
   function initResults() {
     const rankersGrid = qs('#rankers-grid');
-    const highlightsGrid = qs('#subject-highlights-grid');
-    if (!rankersGrid && !highlightsGrid) return;
+    const toppersGrid = qs('#toppers-grid');
+    const topperCount = qs('#toppers-count');
+    const topperYear = qs('#topper-year-filter');
+    const topperStandard = qs('#topper-standard-filter');
+    const topperSubject = qs('#topper-subject-filter');
+    const topperSearch = qs('#topper-search-input');
+    if (!rankersGrid && !toppersGrid) return;
 
     const yearSelect = qs('#results-year-filter');
     const searchInput = qs('#results-search-input');
-    const stdTabs = qsa('[data-std-filter]');
-    let activeStd = 'all';
 
     const renderRankers = () => {
       if (!rankersGrid || !DATA.rankers) return;
       const year = yearSelect ? yearSelect.value : 'all';
       const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
-
       const filtered = DATA.rankers.filter((r) => {
         const matchYear = year === 'all' || r.year === year;
-        const matchQuery =
-          !query ||
-          r.name.toLowerCase().includes(query) ||
-          r.school.toLowerCase().includes(query) ||
-          r.year.includes(query);
+        const matchQuery = !query || r.name.toLowerCase().includes(query) || r.school.toLowerCase().includes(query) || r.year.includes(query);
         return matchYear && matchQuery;
       });
-
       if (!filtered.length) {
-        rankersGrid.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center">
-            <p class="font-display text-lg font-bold text-[#0B1535]">No matching student records</p>
-            <p class="mt-1 text-sm text-slate-500">Try clearing the search query or selecting "All Years (2010–2018)".</p>
-          </div>
-        `;
+        rankersGrid.innerHTML = '<div class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center"><p class="font-display text-lg font-bold text-[#A8331B]">No matching student records</p><p class="mt-1 text-sm text-slate-500">Try clearing the search query or selecting another year.</p></div>';
         return;
       }
-
-      rankersGrid.innerHTML = filtered
-        .map(
-          (r) => `
-          <article class="tki-card p-5 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div class="h-12 w-12 shrink-0 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
-                <i data-lucide="trophy" class="h-5 w-5"></i>
-              </div>
-              <div class="min-w-0">
-                <h4 class="font-display text-base font-bold text-[#0B1535] truncate">${escapeHtml(r.name)}</h4>
-                <p class="text-xs font-medium text-slate-500 truncate">${escapeHtml(r.school)} School • ${escapeHtml(r.year)}</p>
-              </div>
-            </div>
-            <span class="shrink-0 rounded-xl bg-[#0B1535] px-3 py-1.5 text-xs font-extrabold text-amber-400">
-              ${escapeHtml(r.rank)} Rank
-            </span>
-          </article>
-        `
-        )
-        .join('');
+      rankersGrid.innerHTML = filtered.map((r) => `
+        <article class="tki-card p-5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="h-12 w-12 shrink-0 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600"><i data-lucide="trophy" class="h-5 w-5"></i></div>
+            <div class="min-w-0"><h4 class="font-display text-base font-bold text-[#A8331B] truncate">${escapeHtml(r.name)}</h4><p class="text-xs font-medium text-slate-500 truncate">${escapeHtml(r.school)} School • ${escapeHtml(r.year)}</p></div>
+          </div>
+          <span class="shrink-0 rounded-xl bg-[#A8331B] px-3 py-1.5 text-xs font-extrabold text-amber-400">${escapeHtml(r.rank)} Rank</span>
+        </article>`).join('');
       refreshIcons();
     };
 
-    const renderHighlights = () => {
-      if (!highlightsGrid || !DATA.subjectHighlights) return;
-      const list =
-        activeStd === 'all'
-          ? DATA.subjectHighlights
-          : DATA.subjectHighlights.filter((s) => s.std === activeStd);
-
-      highlightsGrid.innerHTML = list
-        .map(
-          (item) => `
-          <article class="tki-card p-5 flex items-center justify-between gap-3">
-            <div>
-              <span class="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold uppercase text-blue-700">
-                ${item.std === 'std-10' ? 'Std. 10' : 'Std. 9'} • ${escapeHtml(item.subject)}
-              </span>
-              <h4 class="mt-1.5 font-display text-base font-bold text-[#0B1535]">${escapeHtml(item.name)}</h4>
-              <p class="text-xs text-slate-500">${escapeHtml(item.school)}</p>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="block font-display text-xl font-extrabold text-amber-600">${escapeHtml(item.marks)}</span>
-              <span class="text-[11px] font-semibold text-slate-400">Verified Score</span>
-            </div>
-          </article>
-        `
-        )
-        .join('');
+    const renderToppers = () => {
+      if (!toppersGrid) return;
+      const records = Array.isArray(window.TKI_TOPPERS) ? window.TKI_TOPPERS : [];
+      const year = topperYear?.value || 'all';
+      const standard = topperStandard?.value || 'all';
+      const subject = topperSubject?.value || 'all';
+      const query = topperSearch?.value.trim().toLowerCase() || '';
+      const matches = records.filter((r) => {
+        const byYear = year === 'all' || String(r.year) === year;
+        const byStandard = standard === 'all' || r.standard === standard;
+        const bySubject = subject === 'all' || (r.subjects || []).some((item) => { const label = item.subject.toLowerCase().replace(/[^a-z]/g, ''); return subject === 'social science' ? ['socialscience', 'ss'].includes(label) : label === subject.replace(/[^a-z]/g, ''); });
+        const byQuery = !query || `${r.name} ${r.school} ${r.year} ${r.exam}`.toLowerCase().includes(query);
+        return byYear && byStandard && bySubject && byQuery;
+      });
+      const grouped = new Map();
+      matches.forEach((r) => {
+        const key = [r.year, r.exam, r.standard, r.name, r.school].join('|');
+        if (!grouped.has(key)) grouped.set(key, { ...r, subjects: [], percentile: r.percentile || null });
+        const item = grouped.get(key);
+        (r.subjects || []).forEach((s) => {
+          if (!item.subjects.some((existing) => existing.subject === s.subject && existing.marks === s.marks)) item.subjects.push(s);
+        });
+        if (r.percentile) item.percentile = r.percentile;
+      });
+      const students = [...grouped.values()];
+      if (topperCount) topperCount.textContent = `Showing ${students.length} student records`;
+      toppersGrid.innerHTML = students.length ? students.map((r) => {
+        const scores = r.subjects.map((s) => `<span class="rounded-lg bg-[#FFF1E8] px-2.5 py-1 text-xs font-semibold text-[#8D321D]">${escapeHtml(s.subject)}: ${escapeHtml(s.marks)}</span>`).join('');
+        const accolade = r.percentile ? `${escapeHtml(r.percentile)} percentile` : `${escapeHtml(r.award || 'Tattvam Topper')}`;
+        return `<article class="tki-card p-5 sm:p-6"><div class="flex items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-wider text-[#CF381D]">${escapeHtml(r.year)} • Std. ${escapeHtml(r.standard)} ${escapeHtml(r.exam)}</p><h3 class="mt-2 font-display text-lg font-bold text-[#A8331B]">${escapeHtml(r.name)}</h3><p class="mt-1 text-sm text-slate-500">${escapeHtml(r.school)}</p></div><span class="shrink-0 rounded-full bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-800">${accolade}</span></div>${scores ? `<div class="mt-4 flex flex-wrap gap-2">${scores}</div>` : ''}</article>`;
+      }).join('') : '<div class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center"><p class="font-display text-lg font-bold text-[#A8331B]">No matching toppers</p><p class="mt-1 text-sm text-slate-500">Adjust the filters or search for another student or school.</p></div>';
+      refreshIcons();
     };
 
-    if (yearSelect) yearSelect.addEventListener('change', renderRankers);
-    if (searchInput) searchInput.addEventListener('input', renderRankers);
-    stdTabs.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeStd = btn.getAttribute('data-std-filter');
-        stdTabs.forEach((b) => {
-          const active = b === btn;
-          b.classList.toggle('bg-[#0B1535]', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white', !active);
-          b.classList.toggle('text-slate-700', !active);
-        });
-        renderHighlights();
-      });
-    });
-
+    yearSelect?.addEventListener('change', renderRankers);
+    searchInput?.addEventListener('input', renderRankers);
+    [topperYear, topperStandard, topperSubject].forEach((el) => el?.addEventListener('change', renderToppers));
+    topperSearch?.addEventListener('input', renderToppers);
     renderRankers();
-    renderHighlights();
+    renderToppers();
+  }
+
+  function initTestimonials() {
+    const testimonials = Array.isArray(DATA.testimonials) ? DATA.testimonials : [];
+    const noteMarkup = (item) => {
+      const color = /^#[0-9a-f]{6}$/i.test(item.color || '') ? item.color : '#F3EBAA';
+      const school = item.school ? `<span class="testimonial-note__school">${escapeHtml(item.school)}</span>` : '';
+      return `<article class="testimonial-note" style="--note-bg:${color}">
+        <blockquote class="testimonial-note__quote">“${escapeHtml(item.quote)}”</blockquote>
+        <footer class="testimonial-note__author"><strong>${escapeHtml(item.name)}</strong>${school}</footer>
+      </article>`;
+    };
+
+    const track = qs('#testimonials-carousel [data-carousel-track]');
+    if (track) {
+      track.innerHTML = testimonials.map((item) =>
+        `<div data-carousel-slide class="w-full shrink-0 px-2"><div class="mx-auto max-w-3xl">${noteMarkup(item)}</div></div>`
+      ).join('');
+    }
+
+    const homeTrack = qs('#tki-carousel [data-carousel-track]');
+    if (homeTrack) {
+      const featured = [0, 10, 20].filter((index) => testimonials[index]);
+      homeTrack.innerHTML = featured.map((index) =>
+        `<div data-carousel-slide class="w-full shrink-0 px-2"><div class="mx-auto max-w-3xl">${noteMarkup(testimonials[index])}</div></div>`
+      ).join('');
+    }
   }
 
   function initCarousel() {
-    const carousel = qs('#tki-carousel');
-    if (!carousel) return;
+    qsa('[data-tki-carousel]').forEach((carousel) => {
+      const track = qs('[data-carousel-track]', carousel);
+      const slides = qsa('[data-carousel-slide]', carousel);
+      const prevBtn = qs('[data-carousel-prev]', carousel);
+      const nextBtn = qs('[data-carousel-next]', carousel);
+      const dotsWrap = qs('[data-carousel-dots]', carousel);
+      const status = qs('[data-carousel-status]', carousel);
+      if (!track || !slides.length) return;
 
-    const track = qs('[data-carousel-track]', carousel);
-    const slides = qsa('[data-carousel-slide]', carousel);
-    const prevBtn = qs('[data-carousel-prev]', carousel);
-    const nextBtn = qs('[data-carousel-next]', carousel);
-    const dotsWrap = qs('[data-carousel-dots]', carousel);
-    if (!track || !slides.length) return;
+      let idx = 0;
+      let touchStartX = 0;
 
-    let idx = 0;
-    let touchStartX = 0;
+      const update = () => {
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        slides.forEach((slide, i) => slide.setAttribute('aria-hidden', String(i !== idx)));
+        if (dotsWrap) {
+          qsa('button', dotsWrap).forEach((d, i) => {
+            d.classList.toggle('bg-amber-500', i === idx);
+            d.classList.toggle('w-8', i === idx);
+            d.classList.toggle('bg-slate-300', i !== idx);
+            d.classList.toggle('w-2.5', i !== idx);
+            d.setAttribute('aria-current', i === idx ? 'true' : 'false');
+          });
+        }
+        if (status) status.textContent = `${idx + 1} / ${slides.length}`;
+      };
 
-    const update = () => {
-      track.style.transform = `translateX(-${idx * 100}%)`;
       if (dotsWrap) {
-        qsa('button', dotsWrap).forEach((d, i) => {
-          d.classList.toggle('bg-amber-500', i === idx);
-          d.classList.toggle('w-8', i === idx);
-          d.classList.toggle('bg-slate-300', i !== idx);
-          d.classList.toggle('w-2.5', i !== idx);
-          d.setAttribute('aria-current', i === idx ? 'true' : 'false');
+        dotsWrap.innerHTML = slides
+          .map((_, i) => `<button type="button" class="h-2.5 rounded-full transition-all duration-200 ${i === 0 ? 'w-8 bg-amber-500' : 'w-2.5 bg-slate-300'}" aria-label="Go to slide ${i + 1}"></button>`)
+          .join('');
+        qsa('button', dotsWrap).forEach((dot, i) => {
+          dot.addEventListener('click', () => { idx = i; update(); });
         });
       }
-    };
 
-    if (dotsWrap) {
-      dotsWrap.innerHTML = slides
-        .map(
-          (_, i) =>
-            `<button type="button" class="h-2.5 rounded-full transition-all duration-200 ${
-              i === 0 ? 'w-8 bg-amber-500' : 'w-2.5 bg-slate-300'
-            }" aria-label="Go to slide ${i + 1}"></button>`
-        )
-        .join('');
-      qsa('button', dotsWrap).forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-          idx = i;
-          update();
-        });
-      });
-    }
-
-    if (prevBtn) {
-      prevBtn.addEventListener('click', () => {
-        idx = (idx - 1 + slides.length) % slides.length;
-        update();
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener('click', () => {
-        idx = (idx + 1) % slides.length;
-        update();
-      });
-    }
-
-    carousel.addEventListener(
-      'touchstart',
-      (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      },
-      { passive: true }
-    );
-    carousel.addEventListener(
-      'touchend',
-      (e) => {
+      prevBtn?.addEventListener('click', () => { idx = (idx - 1 + slides.length) % slides.length; update(); });
+      nextBtn?.addEventListener('click', () => { idx = (idx + 1) % slides.length; update(); });
+      carousel.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      carousel.addEventListener('touchend', (e) => {
         const diff = e.changedTouches[0].screenX - touchStartX;
         if (Math.abs(diff) > 45) {
           idx = diff < 0 ? (idx + 1) % slides.length : (idx - 1 + slides.length) % slides.length;
           update();
         }
-      },
-      { passive: true }
-    );
-
-    update();
+      }, { passive: true });
+      update();
+    });
   }
 
   function initGalleryAndLightbox() {
@@ -797,7 +777,7 @@
               <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" class="w-full h-auto object-cover transition duration-500 group-hover:scale-[1.03]" />
               <figcaption class="p-4 bg-white">
                 <span class="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700">${escapeHtml(item.categoryLabel)}</span>
-                <h3 class="mt-1.5 font-display text-sm font-bold text-[#0B1535]">${escapeHtml(item.title)}</h3>
+                <h3 class="mt-1.5 font-display text-sm font-bold text-[#A8331B]">${escapeHtml(item.title)}</h3>
                 <p class="mt-1 text-xs text-slate-500">${escapeHtml(item.caption)}</p>
               </figcaption>
             </figure>
@@ -812,7 +792,7 @@
           activeCat = btn.getAttribute('data-gallery-filter');
           filterBtns.forEach((b) => {
             const active = b === btn;
-            b.classList.toggle('bg-[#0B1535]', active);
+            b.classList.toggle('bg-[#A8331B]', active);
             b.classList.toggle('text-white', active);
             b.classList.toggle('bg-white', !active);
             b.classList.toggle('text-slate-700', !active);
@@ -920,7 +900,7 @@
         .map(
           (item, i) => `
           <div class="accordion-item rounded-2xl border border-slate-200 bg-white overflow-hidden">
-            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-display text-base font-bold text-[#0B1535] hover:bg-slate-50 transition" aria-expanded="${i === 0 ? 'true' : 'false'}">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 px-6 py-4 text-left font-display text-base font-bold text-[#A8331B] hover:bg-slate-50 transition" aria-expanded="${i === 0 ? 'true' : 'false'}">
               <span>${escapeHtml(item.q)}</span>
               <i data-lucide="chevron-down" class="accordion-chevron h-5 w-5 shrink-0 text-blue-600"></i>
             </button>
@@ -968,7 +948,7 @@
           <button type="button" data-branch-id="${escapeHtml(b.id)}"
             class="rounded-xl px-4 py-2.5 text-sm font-semibold transition border ${
               b.id === activeId
-                ? 'bg-[#0B1535] text-white border-[#0B1535] shadow-sm'
+                ? 'bg-[#A8331B] text-white border-[#A8331B] shadow-sm'
                 : 'bg-white text-slate-700 border-slate-200 hover:border-blue-300'
             }">
             ${escapeHtml(b.shortName)}
@@ -1035,10 +1015,10 @@
           setTimeout(() => {
             statusBox.className = 'mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-950';
             statusBox.innerHTML = `
-              <p class="font-bold text-[#0B1535]">Live Examination Server Not Connected in Static Preview</p>
+              <p class="font-bold text-[#A8331B]">Live Examination Server Not Connected in Static Preview</p>
               <p class="mt-1 text-slate-700">Your inputs (<strong>${escapeHtml(roll.value.toUpperCase())}</strong>) are validated. In production, connect <code>TKI_DATA.config.parakhEndpoint</code> to TKI's live results API, or contact the Subhanpura office directly for immediate Parakh verification.</p>
               <div class="mt-3 flex flex-wrap gap-2">
-                <a href="tel:+918156004843" class="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1535] px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-600">Call +91 81560 04843</a>
+                <a href="tel:+918156004843" class="inline-flex items-center gap-1.5 rounded-xl bg-[#A8331B] px-3.5 py-2 text-xs font-bold text-white hover:bg-blue-600">Call +91 81560 04843</a>
                 <a href="https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Hello TKI, I would like to check Parakh Result for Roll No: ${roll.value.toUpperCase()}, DOB: ${dob.value}`)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-500">Verify on WhatsApp</a>
               </div>
             `;
@@ -1073,7 +1053,7 @@
           currentType = btn.getAttribute('data-exam-filter');
           examFilterBtns.forEach((b) => {
             const active = b === btn;
-            b.classList.toggle('bg-[#0B1535]', active);
+            b.classList.toggle('bg-[#A8331B]', active);
             b.classList.toggle('text-white', active);
             b.classList.toggle('bg-white', !active);
             b.classList.toggle('text-slate-700', !active);
@@ -1181,7 +1161,7 @@
         </div>
         <div>
           <label for="${prefix}-message" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message / Preferred Center</label>
-          <textarea id="${prefix}-message" name="message" rows="3" class="input-field" placeholder="Preferred Vadodara center (Subhanpura, Diwalipura, Sun-Pharma Rd, New Alkapuri) or any question..."></textarea>
+          <textarea id="${prefix}-message" name="message" rows="3" class="input-field" placeholder="Preferred center (Diwalipura, Samta / Subhanpura, Panchvati Circle, Priya Takies) or any question..."></textarea>
         </div>
         <button type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-md hover:bg-amber-400 transition">
           <i data-lucide="send" class="h-4 w-4"></i>
@@ -1229,40 +1209,8 @@
         message: message ? message.value.trim() : ''
       };
 
-      if (CONFIG.enquiryEndpoint) {
-        feedbackEl.className = 'rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900';
-        feedbackEl.textContent = 'Submitting your enquiry to Tattvam Knowledge Institute...';
-        feedbackEl.classList.remove('hidden');
-        try {
-          const resp = await fetch(CONFIG.enquiryEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-          feedbackEl.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900';
-          feedbackEl.textContent = 'Enquiry received by Tattvam Knowledge Institute. Our academic coordinator will contact you shortly.';
-          form.reset();
-        } catch (err) {
-          feedbackEl.className = 'rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900';
-          feedbackEl.textContent = 'Submission could not reach the server. Please call +91 81560 04843 or send via WhatsApp.';
-        }
-      } else {
-        const summary = `Admission Enquiry — TKI Vadodara\nStudent: ${payload.studentName}\nParent: ${payload.parentName}\nMobile: ${payload.mobile}\nEmail: ${payload.email}\nClass: ${payload.currentClass}\nSchool: ${payload.schoolName}\nProgram: ${payload.program}\nNotes: ${payload.message || 'N/A'}`;
-        const waHref = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(summary)}`;
-        const mailHref = `mailto:${CONFIG.email}?subject=${encodeURIComponent(`Admission Enquiry: ${payload.studentName} (${payload.program})`)}&body=${encodeURIComponent(summary)}`;
-
-        feedbackEl.className = 'rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800';
-        feedbackEl.innerHTML = `
-          <p class="font-bold text-[#0B1535]">Details Validated — Choose Instant Dispatch</p>
-          <p class="mt-1 text-xs text-slate-600">No backend server is connected to this static preview, so your enquiry has not been auto-transmitted yet. Send it directly to TKI's admission desk in one click:</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">Send via WhatsApp</a>
-            <a href="${mailHref}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1535] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600">Send via Email</a>
-          </div>
-        `;
-        feedbackEl.classList.remove('hidden');
-      }
+      const summary = `Admission Enquiry — TKI Vadodara\nStudent: ${payload.studentName}\nParent: ${payload.parentName}\nMobile: ${payload.mobile}\nEmail: ${payload.email}\nClass: ${payload.currentClass}\nSchool: ${payload.schoolName}\nProgram: ${payload.program}\nNotes: ${payload.message || 'N/A'}`;
+      window.location.assign(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(summary)}`);
     });
   }
 
@@ -1283,7 +1231,7 @@
             <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
               <div>
                 <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800">Since 2004 • Vadodara</span>
-                <h3 id="enquiry-modal-heading" class="mt-2 font-display text-2xl font-bold text-[#0B1535]">Your Child's Brighter Future Starts Here</h3>
+                <h3 id="enquiry-modal-heading" class="mt-2 font-display text-2xl font-bold text-[#A8331B]">Your Child's Brighter Future Starts Here</h3>
                 <p class="mt-1 text-sm text-slate-500">Std. 8th, 9th &amp; 10th (Guj. Board &amp; CBSE) • 11th–12th Physics • JEE/NEET Guidance</p>
               </div>
               <button type="button" id="enquiry-modal-close" class="h-10 w-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100" aria-label="Close enquiry modal">
@@ -1333,7 +1281,6 @@
   function initContactAndNewsletter() {
     const contactForm = qs('#tki-contact-form');
     if (contactForm) {
-      const statusEl = qs('#contact-form-status');
       contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = qs('#contact-name', contactForm);
@@ -1349,19 +1296,8 @@
         if (!valid) return;
 
         const body = `Name: ${name.value.trim()}\nEmail: ${email.value.trim()}\nMessage:\n${message.value.trim()}`;
-        const mailto = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject.value.trim())}&body=${encodeURIComponent(body)}`;
         const wa = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Contact Inquiry (${subject.value.trim()})\n${body}`)}`;
-
-        statusEl.className = 'mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-800';
-        statusEl.innerHTML = `
-          <p class="font-bold text-[#0B1535]">Message Ready to Send</p>
-          <p class="mt-1 text-xs text-slate-600">Send your validated message directly via Email or WhatsApp to TKI's office:</p>
-          <div class="mt-3 flex flex-wrap gap-2">
-            <a href="${mailto}" class="inline-flex items-center gap-1.5 rounded-xl bg-[#0B1535] px-4 py-2 text-xs font-bold text-white hover:bg-blue-600">Open Email Client</a>
-            <a href="${wa}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500">Send via WhatsApp</a>
-          </div>
-        `;
-        statusEl.classList.remove('hidden');
+        window.location.assign(wa);
       });
     }
 
@@ -1377,11 +1313,8 @@
           }
           return;
         }
-        if (msg) {
-          const emailVal = input.value.trim();
-          msg.innerHTML = `Validated (${escapeHtml(emailVal)}). <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent('Subscribe to TKI Updates')}&body=${encodeURIComponent(`Please add ${emailVal} to TKI announcements.`)}" class="underline text-amber-300">Click to send subscription email</a>.`;
-          msg.className = 'newsletter-status mt-2 text-xs text-slate-300';
-        }
+        const emailVal = input.value.trim();
+        window.location.assign(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(`Please add ${emailVal} to TKI announcements.`)}`);
       });
     });
   }
@@ -1395,6 +1328,7 @@
     initPrograms();
     initFaculty();
     initResults();
+    initTestimonials();
     initCarousel();
     initGalleryAndLightbox();
     initAccordions();

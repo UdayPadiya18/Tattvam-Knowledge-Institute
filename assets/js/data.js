@@ -1,7 +1,7 @@
 /**
  * Tattvam Knowledge Institute (TKI), Vadodara — Verified Institutional Data
- * All facts, names, biographies, marks, ranks, branches, and imagery are sourced
- * directly from https://www.tkivadodara.com/ without fabricated data.
+ * Institute information is based on TKI-provided materials and the official
+ * TKI website. Student results are maintained in the separate toppers dataset.
  */
 
 window.TKI_DATA = {
@@ -9,12 +9,11 @@ window.TKI_DATA = {
     instituteName: 'Tattvam Knowledge Institute',
     shortName: 'TKI Vadodara',
     foundedYear: 2004,
-    phones: ['+91 81560 04843', '+91 96381 00645', '+91 81402 34843'],
-    rawPhones: ['+918156004843', '+919638100645', '+918140234843'],
+    phones: ['+91 81560 04843', '+91 96381 00645'],
+    rawPhones: ['+918156004843', '+919638100645'],
     whatsappNumber: '918156004843',
     email: 'tattvamki@gmail.com',
 
-    enquiryEndpoint: null,
     parakhEndpoint: null,
     social: {
       facebook: 'https://m.facebook.com/tattvamknowledgeinstitute/?tsid=0.933662757874635&source=result',
@@ -24,43 +23,11 @@ window.TKI_DATA = {
     }
   },
 
-  branches: [
-    {
-      id: 'subhanpura',
-      name: 'Subhanpura Center (Head Office)',
-      shortName: 'Subhanpura',
-      address: '308, 3rd Floor, Pujer Complex, Opp. Golden-Silver Apartment, Near Ganga Jamuna Hospital, Subhanpura, Vadodara, Gujarat 390023',
-      landmark: 'Opp. Golden-Silver Apartment, Near Ganga Jamuna Hospital',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.865893439569!2d73.15676305100813!3d22.32091104771374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc8c023e91085%3A0xa384a5378692af88!2sTattvam%20Knowledge%20Institute!5e0!3m2!1sen!2shk!4v1574941404291!5m2!1sen!2shk',
-      directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Tattvam+Knowledge+Institute+Pujer+Complex+Subhanpura+Vadodara'
-    },
-    {
-      id: 'diwalipura',
-      name: 'Diwalipura / Gotri-Vasna Center',
-      shortName: 'Diwalipura',
-      address: 'First Floor, Devraj Avenue, 11, Gotri - Vasna Rd, Opp. URO Care Hospital, Diwalipura, Vadodara, Gujarat 390012',
-      landmark: 'Opp. URO Care Hospital (Devraj Avenue / Devraj Complex)',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d471878.353097933!2d72.7200921205253!2d22.483552413714936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc899469b59b3%3A0x410cecc18bee8299!2sTattvam%20Knowledge%20Institute!5e0!3m2!1sen!2sin!4v1578825558512!5m2!1sen!2sin',
-      directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Tattvam+Knowledge+Institute+Devraj+Avenue+Gotri+Vasna+Rd+Vadodara'
-    },
-    {
-      id: 'sun-pharma',
-      name: 'Sun-Pharma Road Center',
-      shortName: 'Sun-Pharma Road',
-      address: 'Labh Complex, 106, Sun-Pharma Atladra Rd, Pramukh Swami Nagar, Tandalja, Vadodara, Gujarat 390012',
-      landmark: 'Labh Complex, Sun-Pharma Atladra Road',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3692.0539530699753!2d73.15032471495424!3d22.27594598533628!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc77507b14467%3A0x92245b127c7c7ee9!2sTattvam%20Knowledge%20Institute!5e0!3m2!1sen!2shk!4v1581192766208!5m2!1sen!2shk',
-      directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Tattvam+Knowledge+Institute+Labh+Complex+Sun+Pharma+Road+Vadodara'
-    },
-    {
-      id: 'new-alkapuri',
-      name: 'New Alkapuri Center',
-      shortName: 'New Alkapuri',
-      address: 'Tower B, 112-E, First Floor, Laxmipura Rd, Laxmipura, Gotri, Vadodara, Gujarat 391101',
-      landmark: 'Laxmipura Rd, Gotri (New Alkapuri)',
-      mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.9284340922327!2d73.1347479149551!3d22.318546185314098!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc99aa300c34f%3A0xdc4ef6761722b848!2sTattvam%20Knowledge%20Institute!5e0!3m2!1sen!2shk!4v1581192823825!5m2!1sen!2shk',
-      directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Tattvam+Knowledge+Institute+Laxmipura+Rd+Gotri+Vadodara'
-    }
+branches: [
+    { id: 'diwalipura', name: 'Diwalipura Center', shortName: 'Diwalipura', address: '1-2, 1st Floor, Devraj Complex, Opp. URO Care Hospital, New Court Road, Gadapura, Diwalipura, Vadodara', landmark: 'Opp. URO Care Hospital, New Court Road', mapEmbed: 'https://www.google.com/maps?q=Devraj+Complex+New+Court+Road+Diwalipura+Vadodara&output=embed', directionsUrl: 'https://www.google.com/maps/search/?api=1&query=1-2+First+Floor+Devraj+Complex+URO+Care+Hospital+Diwalipura+Vadodara' },
+    { id: 'subhanpura', name: 'Samta / Subhanpura Center', shortName: 'Samta / Subhanpura', address: '2nd Floor, H K Plaza, Samta Chokdi, Behind Suresh Bhajia, Samta / Subhanpura, Vadodara', landmark: 'Behind Suresh Bhajia, Samta Chokdi', mapEmbed: 'https://www.google.com/maps?q=H+K+Plaza+Samta+Chokdi+Subhanpura+Vadodara&output=embed', directionsUrl: 'https://www.google.com/maps/search/?api=1&query=2nd+Floor+H+K+Plaza+Samta+Chokdi+Subhanpura+Vadodara' },
+    { id: 'panchvati', name: 'Panchvati Circle Center', shortName: 'Panchvati Circle', address: 'GF-03, Aura Square, Panchvati Circle, Vadodara', landmark: 'Panchvati Circle', mapEmbed: 'https://www.google.com/maps?q=Aura+Square+Panchvati+Circle+Vadodara&output=embed', directionsUrl: 'https://www.google.com/maps/search/?api=1&query=GF-03+Aura+Square+Panchvati+Circle+Vadodara' },
+    { id: 'akshar-pavilion', name: 'Priya Takies Cross Road Center', shortName: 'Priya Takies Cross Road', address: 'SF-06, Tower A, Akshar Pavilion, Priya Takies Cross Road, Vadodara', landmark: 'Akshar Pavilion, Priya Takies Cross Road', mapEmbed: 'https://www.google.com/maps?q=Akshar+Pavilion+Priya+Takies+Cross+Road+Vadodara&output=embed', directionsUrl: 'https://www.google.com/maps/search/?api=1&query=SF-06+Tower+A+Akshar+Pavilion+Priya+Takies+Cross+Road+Vadodara' }
   ],
 
   timeline: [
@@ -77,7 +44,7 @@ window.TKI_DATA = {
     {
       year: '2015–2018',
       title: 'Consistent Board Excellence & Multi-Center Reach',
-      description: 'Expanded to four dedicated centers across Subhanpura, Diwalipura, Sun-Pharma Road, and New Alkapuri while shaping thousands of students across Vadodara schools.'
+      description: 'TKI operates four Vadodara centers: Diwalipura, Samta / Subhanpura, Panchvati Circle, and Priya Takies Cross Road.'
     },
     {
       year: 'Present',
@@ -142,7 +109,6 @@ window.TKI_DATA = {
       icon: 'atom',
       description: 'Specialized senior-secondary Physics led by Neel Sir, offering seamless conceptual continuity from 8th–10th foundation into higher secondary Physics.',
       highlights: [
-        'Taught by Mechanical Engineer & IIM-Kozhikode alumnus Neel Sir',
         'Deep NCERT & conceptual physics foundation',
         'Continuity bridge from Std. 10th to senior secondary rigor'
       ]
@@ -196,11 +162,11 @@ window.TKI_DATA = {
       subjects: ['Mathematics', 'Science', 'Physics (11th & 12th)'],
       filterTags: ['maths-science', 'physics', 'founders'],
       qualification: 'B.E. Mechanical (Distinction), MBA (IIM-Kozhikode)',
-      experience: '16+ Years Teaching Experience & Corporate Exposure (Reliance, L&T, Jacobs, BOC)',
+      experience: '20 Years Teaching Experience & Corporate Exposure (Reliance, L&T, Jacobs, BOC)',
       shortIntro: 'Mechanical Engineer and IIM-Kozhikode alumnus building rock-solid fundamentals in 8th–10th Maths/Science and 11th–12th Physics.',
       bio: [
         'A person who himself has done it and stands on the ground with you: a Mechanical Engineer (Distinction Holder) and MBA from the Indian Institute of Management (IIM-Kozhikode).',
-        'Extensive corporate exposure across Reliance, L&T, Jacobs, and BOC combined with over 16 years of teaching experience ensures structured academic mentorship for every student.',
+        'Extensive corporate exposure across Reliance, L&T, Jacobs, and BOC combined with 20 years of teaching experience ensures structured academic mentorship for every student.',
         'For 8th, 9th & 10th Std. Maths and Science, his clear explanations build strong fundamentals in Mathematics and conceptual clarity in Science—backed by hundreds of top-ranking students.',
         'Well-known in 11th & 12th Std. Physics, where Physics is his forte, providing seamless academic continuity from middle and high school.',
         'Founder member of Six Sigma Academy and Director at Global Discovery Academy, with deep experience managing CBSE schools in the NCERT domain.'
@@ -316,31 +282,6 @@ window.TKI_DATA = {
     { name: 'Vishwa Desai', school: 'Tejas', rank: '4th', year: '2018', category: 'top-ranker' }
   ],
 
-  subjectHighlights: [
-    // Std. 10 (out of 80)
-    { name: 'Harsh Shah', marks: '80/80', subject: 'SS', school: 'BHS', std: 'std-10' },
-    { name: 'Manasvi Deore', marks: '79/80', subject: 'SS', school: 'BHS', std: 'std-10' },
-    { name: 'Manini Vyas', marks: '78/80', subject: 'SS', school: "Mother's", std: 'std-10' },
-    { name: 'Urmi Gajjar', marks: '77/80', subject: 'Maths', school: 'St. Kabir', std: 'std-10' },
-    { name: 'Yash U Shah', marks: '76/80', subject: 'SS', school: 'Tejas', std: 'std-10' },
-    { name: 'Naman Bhavsar', marks: '73.5/80', subject: 'Maths', school: 'St. Kabir', std: 'std-10' },
-    { name: 'Archana Sharma', marks: '72/80', subject: 'Science', school: 'APS', std: 'std-10' },
-    { name: 'Hetvi P Patel', marks: '70/80', subject: 'Eng', school: 'Sabari', std: 'std-10' },
-    { name: 'Tina Shownkeen', marks: '70/80', subject: 'Eng', school: "Mother's", std: 'std-10' },
-    { name: 'Riya Joshi', marks: '70/80', subject: 'Eng', school: 'Tejas', std: 'std-10' },
-    // Std. 9 (out of 50)
-    { name: 'Rimi A Patel', marks: '49/50', subject: 'Maths', school: 'Bright', std: 'std-9' },
-    { name: 'Vansh Agrawal', marks: '49/50', subject: 'Maths', school: 'Bright', std: 'std-9' },
-    { name: 'Dev Kotak', marks: '48.5/50', subject: 'Science', school: 'GPS', std: 'std-9' },
-    { name: 'Prachi M Patel', marks: '48/50', subject: 'SS', school: 'Sabari', std: 'std-9' },
-    { name: 'Sheel D Solanki', marks: '47/50', subject: 'SS', school: 'GEB', std: 'std-9' },
-    { name: 'Gunjan Sheth', marks: '47/50', subject: 'SS', school: 'Sabari', std: 'std-9' },
-    { name: 'Krishna R Patel', marks: '46/50', subject: 'Eng', school: 'St. Kabir', std: 'std-9' },
-    { name: 'Archey N Patel', marks: '46/50', subject: 'Maths', school: "Mother's", std: 'std-9' },
-    { name: 'Ishita Gheewala', marks: '46/50', subject: 'Eng', school: 'Sabari', std: 'std-9' },
-    { name: 'Suhani N Purohit', marks: '45/50', subject: 'Eng', school: 'Bright', std: 'std-9' }
-  ],
-
   gallery: [
     {
       id: 'gal-1',
@@ -424,22 +365,153 @@ window.TKI_DATA = {
     }
   ],
 
+  testimonials: [
+  {
+    "quote": "Tattvam is not just a class; it is like a family where everyone loves to study with Jasbir Sir and Neel Sir. Along with studies, we also gain knowledge of the outside world.",
+    "name": "Shlok Bhatt",
+    "school": "Tejas",
+    "color": "#F5ADAD"
+  },
+  {
+    "quote": "Jasbir Sir is a very funny teacher and always gives real-life examples to help us understand. Neel Sir is a great mathematician; he can find a running car’s velocity and speed. If you want to make your future bright, definitely join Tattvam Knowledge.",
+    "name": "Smit Mistry",
+    "school": "V.V. R.F.",
+    "color": "#F5C1AD"
+  },
+  {
+    "quote": "Jasbir Sir behaves like a friend and teaches us life lessons. Neel Sir teaches in a very friendly way and helps us understand every part clearly. Both teachers are very strict while teaching.",
+    "name": "Daksh Patel",
+    "school": "St. Paul’s",
+    "color": "#F5D4AD"
+  },
+  {
+    "quote": "Jasbir Sir is the best one I have ever seen. His teaching is the best, and he is very supportive in studies. Neel Sir is the best in Maths and Science and teaches the best Maths tricks.",
+    "name": "Dev K. Suthar",
+    "school": "BHS",
+    "color": "#F5E8AD"
+  },
+  {
+    "quote": "Hello! I am Charmi Solanki, a TKI student, sharing my experience of studying at TKI. Jasbir Sir’s guidance boosted my confidence and taught us how to live life in the right way. Neel Sir always helped us and taught every topic. TKI’s frequent exams help students feel fearless during boards. Thank you, TKI!",
+    "name": "Charmi Solanki",
+    "school": "Reliance",
+    "color": "#EEF5AD"
+  },
+  {
+    "quote": "Tattvam is the best place for ‘study + fun’. It feels more like a home than a tuition class. Jasbir Sir teaches from textbooks and shares advice about important life concepts. Neel Sir teaches Maths and Science perfectly.",
+    "name": "Dhyan Patel",
+    "school": "BHS",
+    "color": "#DBF5AD"
+  },
+  {
+    "quote": "Jasbir Sir is the king of English and S.S.; Neel Sir is the king of Science and Maths; Ravi Sir is full of comedy. These three have made Tattvam number one!",
+    "name": "Ritvi Bhavsar",
+    "school": "Bright",
+    "color": "#C7F5AD"
+  },
+  {
+    "quote": "Tattvam is more than study and tuition for me. Jasbir Sir teaches textbook facts as well as moral values. Neel Sir is the best Maths and Science teacher because he makes sure every student’s doubts are cleared. Tattvam is the best tuition ever.",
+    "name": "Darsh Patel",
+    "school": "St. Kabir",
+    "color": "#B4F5AD"
+  },
+  {
+    "quote": "I have been studying at Tattvam Knowledge Institute for three years, and it is fun to study here. Jasbir Sir made Social Science and English easy for me, and I enjoy learning. Neel Sir is the best Science teacher I have ever seen; he makes concepts easy to understand.",
+    "name": "Vacha Patel",
+    "school": "Tejas",
+    "color": "#ADF5BA"
+  },
+  {
+    "quote": "Jasbir Sir teaches us like a friend, giving real-life examples. No other teacher can teach in such a funny and effective way. He is like a coconut: hard from the outside and soft from the inside.",
+    "name": "Niraj Saindane",
+    "school": "BHS",
+    "color": "#ADF5CE"
+  },
+  {
+    "quote": "Neel Sir’s way of teaching is the most unique and crazy I have experienced. He is our Maths magician and makes us confident in Maths.",
+    "name": "Ayush Rana",
+    "school": "Tejas",
+    "color": "#ADF5E1"
+  },
+  {
+    "quote": "Tattvam is not just a tuition class; it is our second home. It is not only fun learning Grammar, Science, English and Maths, but also learning life lessons and moral values, and bonding through picnics and Sports Day.",
+    "name": "Shaurya Bhatt",
+    "school": "Tejas",
+    "color": "#ADF5F5"
+  },
+  {
+    "quote": "The perfect example of a Guru is our Jasbir Sir. He made S.S. easy to learn, and his fun teaching style keeps learning enjoyable. Neel Sir’s Science and Maths teaching helps improve our marks. TKI’s repeated tests give us revision that helps us learn and remember for a long time.",
+    "name": "Gracy Mekwan",
+    "school": "Bright",
+    "color": "#ADE1F5"
+  },
+  {
+    "quote": "The atmosphere feels like home—a relaxed environment. Jasbir Sir is known for his grammar teaching method and spiritual knowledge. Neel Sir has great teaching skills in Science, Maths and Physics; he is an all-rounder.",
+    "name": "Jainil Gurum",
+    "school": "",
+    "color": "#ADCEF5"
+  },
+  {
+    "quote": "Jasbir Sir teaches us in a fun way. His stories entertain us and keep us active in class. Neel Sir teaches so calmly and clearly that we understand concepts instantly. He is the best. I have enjoyed my journey of studying at Tattvam.",
+    "name": "Hiya Pandya",
+    "school": "St. Kabir",
+    "color": "#ADBAF5"
+  },
+  {
+    "quote": "The best two years I had were as a student in TKI classes. I am thankful to both teachers for supporting me whenever I needed it. Jasbir Sir’s way of teaching touched my heart. Neel Sir’s way of motivating students is the best thing about him.",
+    "name": "Shrusti Prajapati",
+    "school": "Sabari",
+    "color": "#B4ADF5"
+  },
+  {
+    "quote": "I am TKI student Prapti, and it has been a great experience in this class. I learned many things. Jasbir Sir teaches S.S. and English very well, so we understand quickly. Neel Sir explains Maths and Science topics as many times as needed. We have had lots of fun and picnics. The teachers and staff are good.",
+    "name": "Prapti Joshi",
+    "school": "St. Kabir",
+    "color": "#C7ADF5"
+  },
+  {
+    "quote": "Neel Sir teaches Science and Maths with live examples and clears topics calmly. Jasbir Sir teaches English and S.S. in a funny way that helps us understand. Tattvam Knowledge is the best knowledge institute.",
+    "name": "Vedanshi Bhavsar",
+    "school": "BHS",
+    "color": "#DBADF5"
+  },
+  {
+    "quote": "Tattvam Knowledge Institute has given us unforgettable memories. The story sessions with Jasbir Sir and Neel Sir are unforgettable. Neel Sir taught topics so clearly and made them easier to understand. I once wondered what memories a tuition class could create; this one has a special place in my heart.",
+    "name": "Naisargi Patel",
+    "school": "St. Kabir",
+    "color": "#EEADF5"
+  },
+  {
+    "quote": "Jasbir Sir’s teaching style is unique. Practical knowledge and real-life examples make S.S. interesting. Neel Sir is friendly and calm, and explains everything simply and logically. Tattvam not only teaches us; it makes us real students.",
+    "name": "Vishwa Patel",
+    "school": "St. Kabir",
+    "color": "#F5ADE8"
+  },
+  {
+    "quote": "Tattvam Knowledge Institute is a place to remember. Both teachers have excellent teaching skills, build conceptual understanding with great real-life examples, and create a wonderful bond between teacher and student.",
+    "name": "Varun Mishra",
+    "school": "V.V.",
+    "color": "#F5ADD4"
+  },
+  {
+    "quote": "At Tattvam Knowledge Institution, both teachers teach very well and clear every doubt, helping us understand each concept easily. The duo of Neel Sir and Jasbir Sir makes every difficult concept easy.",
+    "name": "Manya Shah",
+    "school": "Bright",
+    "color": "#F5ADC1"
+  }
+],
+
   faqs: [
     {
       q: 'Which classes and boards does Tattvam Knowledge Institute teach?',
-      a: 'Tattvam Knowledge Institute offers focused academic coaching for Std. 8th, 9th, and 10th across both Gujarat Board (GSEB) and CBSE, covering Mathematics, Science, English, and Social Studies, as well as 11th & 12th Std. Physics.'
+      a: 'Tattvam Knowledge Institute offers focused academic coaching for Std. 8th, 9th, and 10th across both Gujarat Board (GSEB) and CBSE, covering Mathematics, Science, English, and Social Studies.'
     },
     {
       q: 'How does TKI approach both school toppers and students needing improvement?',
       a: 'As stated in our official results philosophy, we take pride not only in producing school toppers across Vadodara, but also in achieving dramatic improvement in the marks of students who previously scored low in Maths, Science, English, and Social Studies.'
     },
     {
-      q: 'Does TKI provide JEE / NEET or career guidance?',
-      a: 'Yes. Along with strong board and school fundamentals, our in-class framework includes dedicated JEE/NEET and career option guidance, motivational teaching, one-to-one connection, and constant performance monitoring.'
-    },
-    {
       q: 'Where are Tattvam Knowledge Institute centers located in Vadodara?',
-      a: 'TKI operates across four centers in Vadodara: Subhanpura (Pujer Complex — Head Office), Diwalipura / Gotri-Vasna Road (Devraj Avenue), Sun-Pharma Road (Labh Complex), and New Alkapuri (Laxmipura Road, Gotri).'
+      a: 'TKI has four centers: Diwalipura (Devraj Complex), Samta / Subhanpura (H K Plaza), Panchvati Circle (Aura Square), and Priya Takies Cross Road (Akshar Pavilion).'
     },
     {
       q: 'How can students check Parakh examination results or register for admission?',
