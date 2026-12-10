@@ -86,115 +86,6 @@
   }
 
 
-  function initMobileDrawer() {
-    const openBtn = qs('#mobile-menu-btn');
-    if (!openBtn) return;
-
-    const drawerHtml = `
-      <div id="mobile-drawer" class="fixed inset-0 z-[80] hidden" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
-        <div id="mobile-drawer-backdrop" class="tki-modal-backdrop absolute inset-0 opacity-0 transition-opacity duration-200"></div>
-        <aside id="mobile-drawer-panel" class="relative ml-auto flex h-full w-full max-w-sm flex-col bg-white shadow-2xl translate-x-full transition-transform duration-300">
-          <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <a href="index.html" class="flex items-center gap-2.5">
-              <img src="assets/images/logo.png" alt="Tattvam Knowledge Institute Logo" class="h-11 w-auto object-contain" />
-            </a>
-            <button id="mobile-drawer-close" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100" aria-label="Close navigation menu">
-              <i data-lucide="x" class="h-5 w-5"></i>
-            </button>
-          </div>
-          <nav class="flex-1 overflow-y-auto px-5 py-5 space-y-1.5" aria-label="Mobile menu">
-            <a href="index.html" data-nav-page="index.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Home</a>
-
-            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-2">
-              <a href="about.html" data-nav-page="about.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">About Tattvam</a>
-              <div class="mt-1 space-y-0.5 pl-3 text-sm text-slate-600">
-                <a href="about.html#mission-vision" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Mission &amp; Vision</a>
-                <a href="faculty.html#founders" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Founders</a>
-                <a href="faculty.html#associates" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Associates</a>
-                <a href="faculty.html#faculties" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Faculties</a>
-                <a href="about.html#administration" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Administration</a>
-              </div>
-            </div>
-
-            <a href="programs.html" data-nav-page="programs.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Academic Programs</a>
-            <a href="faculty.html" data-nav-page="faculty.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Faculty</a>
-
-            <div class="rounded-xl border border-slate-100 bg-slate-50/70 p-2">
-              <a href="results.html" data-nav-page="results.html" class="block rounded-lg px-3 py-2 text-sm font-semibold text-slate-900 hover:text-blue-600">Results</a>
-              <div class="mt-1 space-y-0.5 pl-3 text-sm text-slate-600">
-                <a href="results.html#testimonials" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Testimonials</a>
-                <a href="results.html#past-performance" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Past Performance</a>
-                <a href="results.html#parakh-results" class="block rounded-lg px-3 py-1.5 hover:bg-white hover:text-blue-600">Parakh Results</a>
-              </div>
-            </div>
-
-            <a href="gallery.html" data-nav-page="gallery.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Gallery</a>
-            <a href="exams.html" data-nav-page="exams.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Exams</a>
-            <a href="contact.html" data-nav-page="contact.html" class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-800 hover:bg-blue-50 hover:text-blue-600">Contact</a>
-          </nav>
-          <div class="border-t border-slate-200 p-5 space-y-3 bg-slate-50">
-            <button type="button" data-open-enquiry class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-slate-950 shadow-md hover:bg-amber-400 transition">
-              <i data-lucide="graduation-cap" class="h-4 w-4"></i>
-              Admission Enquiry
-            </button>
-            <div class="flex items-center justify-between text-xs text-slate-600">
-              <a href="tel:+918156004843" class="inline-flex items-center gap-1.5 font-semibold text-slate-800 hover:text-blue-600">
-                <i data-lucide="phone" class="h-3.5 w-3.5 text-blue-600"></i> +91 81560 04843
-              </a>
-              <a href="mailto:tattvamki@gmail.com" class="font-medium hover:text-blue-600">tattvamki@gmail.com</a>
-            </div>
-          </div>
-        </aside>
-      </div>
-    `;
-
-    document.body.insertAdjacentHTML('beforeend', drawerHtml);
-    refreshIcons();
-
-    const drawer = qs('#mobile-drawer');
-    const currentFile = window.location.pathname.split('/').pop() || 'index.html';
-    qsa('[data-nav-page]', drawer).forEach((link) => {
-      if (link.getAttribute('data-nav-page') === currentFile) {
-        link.classList.add('nav-link-active');
-        link.setAttribute('aria-current', 'page');
-      }
-    });
-    const backdrop = qs('#mobile-drawer-backdrop');
-    const panel = qs('#mobile-drawer-panel');
-    const closeBtn = qs('#mobile-drawer-close');
-
-    const openDrawer = () => {
-      drawer.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        backdrop.classList.remove('opacity-0');
-        panel.classList.remove('translate-x-full');
-      });
-      openBtn.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-      closeBtn.focus();
-    };
-
-    const closeDrawer = () => {
-      backdrop.classList.add('opacity-0');
-      panel.classList.add('translate-x-full');
-      openBtn.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
-      setTimeout(() => drawer.classList.add('hidden'), 260);
-    };
-
-    openBtn.addEventListener('click', openDrawer);
-    closeBtn.addEventListener('click', closeDrawer);
-    backdrop.addEventListener('click', closeDrawer);
-    qsa('a, [data-open-enquiry]', drawer).forEach((el) => {
-      el.addEventListener('click', closeDrawer);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
-        closeDrawer();
-      }
-    });
-  }
-
   function initPersistentUtilities() {
     // Back to top button
     const backBtn = document.createElement('button');
@@ -1321,7 +1212,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndNav();
-    initMobileDrawer();
     initPersistentUtilities();
     initScrollAndCounters();
     initTimeline();

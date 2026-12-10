@@ -409,3 +409,98 @@ h1, h2, h3, h4, h5, h6, .font-display {
     transition: none;
   }
 }
+
+
+/* Shared desktop-style navigation that wraps cleanly on phones */
+.site-header-inner {
+  position: relative;
+}
+
+.site-primary-nav {
+  order: 3;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem 0.25rem;
+}
+
+.site-primary-nav > a,
+.site-primary-nav .nav-dropdown > button {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.site-header-logo {
+  order: 1;
+}
+
+.site-header-logo img {
+  max-width: 6rem;
+  height: 2.75rem;
+}
+
+.site-header-actions {
+  order: 2;
+  gap: 0.4rem;
+}
+
+.site-header-actions [data-open-enquiry] {
+  gap: 0.35rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.site-header-actions [data-open-enquiry] i {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+@media (min-width: 640px) {
+  .site-header-logo img {
+    max-width: none;
+    height: 3.5rem;
+  }
+
+  .site-header-actions [data-open-enquiry] {
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-primary-nav {
+    order: initial;
+    flex: 0 1 auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.25rem;
+  }
+
+  .site-primary-nav > a,
+  .site-primary-nav .nav-dropdown > button {
+    padding: 0.5rem 0.875rem;
+    font-size: 0.875rem;
+  }
+
+  .site-header-logo,
+  .site-header-actions {
+    order: initial;
+  }
+}
+
+@media (max-width: 1279px) {
+  .site-primary-nav .nav-dropdown-menu {
+    top: calc(100% + 0.25rem);
+    min-width: min(228px, calc(100vw - 2rem));
+    max-height: min(60vh, 28rem);
+    overflow-y: auto;
+  }
+
+  .site-primary-nav > .nav-dropdown:last-of-type .nav-dropdown-menu {
+    right: 0;
+    left: auto;
+  }
+}

@@ -45,11 +45,11 @@
 
   <header id="site-header" class="tki-header sticky top-0 z-50">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Tattvam Knowledge Institute Home">
+      <div class="site-header-inner flex min-h-20 flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3 xl:h-20 xl:flex-nowrap xl:gap-4 xl:py-0">
+        <a href="index.html" class="site-header-logo flex items-center gap-3 shrink-0" aria-label="Tattvam Knowledge Institute Home">
           <img src="assets/images/logo.png" alt="Tattvam Knowledge Institute Logo" class="h-12 sm:h-14 w-auto object-contain" />
         </a>
-        <nav class="hidden xl:flex items-center gap-1" aria-label="Primary Navigation">
+        <nav class="site-primary-nav flex items-center gap-1" aria-label="Primary Navigation">
           <a href="index.html" data-nav-page="index.html" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">Home</a>
           <div class="nav-dropdown">
             <button type="button" data-dropdown-toggle aria-expanded="false" class="inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">
@@ -81,12 +81,9 @@
           <a href="exams.html" data-nav-page="exams.html" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">Exams</a>
           <a href="contact.html" data-nav-page="contact.html" class="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600 transition">Contact</a>
         </nav>
-        <div class="flex items-center gap-3">
-          <button type="button" data-open-enquiry class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400 transition">
+        <div class="site-header-actions flex items-center gap-3">
+          <button type="button" data-open-enquiry class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-slate-950 hover:bg-amber-400 transition">
             <i data-lucide="graduation-cap" class="h-4 w-4"></i> Admission Enquiry
-          </button>
-          <button id="mobile-menu-btn" type="button" class="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#A8331B]" aria-label="Open navigation menu" aria-expanded="false">
-            <i data-lucide="menu" class="h-5 w-5"></i>
           </button>
         </div>
       </div>
